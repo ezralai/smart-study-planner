@@ -63,36 +63,36 @@ class LifePlannerRegistry:
 registry = LifePlannerRegistry()
 
 # -------------------------------------------------------------
-# Register the 6 Foundational Life Planner OS Domain Modules:
+# Register the 6 Foundational NextOmni OS Domain Modules:
 # -------------------------------------------------------------
 
 registry.register(LifePlannerModule(
     key='academics',
-    name='Study Planner',
-    short_name='Academics',
+    name='NextOmni Study',
+    short_name='Study',
     icon='bi-mortarboard-fill',
     color='#0d6efd',
     url='/student/dashboard',
     badge='Courses & Timetable',
-    description='Courses, Deadlines, Timetable, AI Tutor & GPA Simulator',
+    description='Intelligent Timetable, Syllabus, AI Tutor & Spaced Repetition',
     prefix='/student'
 ))
 
 registry.register(LifePlannerModule(
     key='finance',
-    name='Financial Planner',
-    short_name='Finances',
+    name='NextOmni Finance',
+    short_name='Finance',
     icon='bi-wallet2',
     color='#0dcaf0',
     url='/finance',
     badge='Wealth & E-Wallets',
-    description='E-Wallets, Bank Accounts, Net Worth & AI Statement Ingestion',
+    description='Multi-institution wealth aggregator, e-wallets & AI statement ingestion',
     prefix='/finance'
 ))
 
 registry.register(LifePlannerModule(
     key='life',
-    name='Habits & Routines',
+    name='NextOmni Life',
     short_name='Habits',
     icon='bi-flower1',
     color='#198754',
@@ -104,19 +104,19 @@ registry.register(LifePlannerModule(
 
 registry.register(LifePlannerModule(
     key='reports',
-    name='Intelligence Reports',
-    short_name='Reports',
+    name='NextOmni Intel',
+    short_name='Intel',
     icon='bi-newspaper',
     color='#6366f1',
     url='/reports',
     badge='Executive AI Digest',
-    description='Morning AI news briefing, weekly macro trends & RSS feeds',
+    description='Morning AI news briefing, RSS synthesis & cognitive science tips',
     prefix='/reports'
 ))
 
 registry.register(LifePlannerModule(
     key='journal',
-    name='Journal & Reflection',
+    name='NextOmni Reflection',
     short_name='Journal',
     icon='bi-journal-richtext',
     color='#6f42c1',
@@ -128,7 +128,7 @@ registry.register(LifePlannerModule(
 
 registry.register(LifePlannerModule(
     key='career',
-    name='Career & Job Tracker',
+    name='NextOmni Career',
     short_name='Career',
     icon='bi-briefcase-fill',
     color='#fd7e14',

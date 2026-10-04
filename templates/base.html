@@ -6,14 +6,22 @@
     <title>{% block title %}NextOmni OS{% endblock %}</title>
     <!-- PWA & Mobile Web App Meta Tags -->
     <link rel="manifest" href="/manifest.json">
-    <meta name="theme-color" content="#0d6efd">
+    <meta name="theme-color" content="#0b0f19">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="LifePlanner">
+    <meta name="apple-mobile-web-app-title" content="NextOmni">
+    <link rel="shortcut icon" href="/static/favicon.ico">
     <link rel="apple-touch-icon" href="/static/icons/icon-192x192.png">
     <link rel="icon" type="image/png" sizes="192x192" href="/static/icons/icon-192x192.png">
     <link rel="icon" type="image/svg+xml" href="/static/icons/icon.svg">
+    
+    <!-- OpenGraph & Social Metadata -->
+    <meta property="og:site_name" content="NextOmni">
+    <meta property="og:title" content="NextOmni — AI-Powered Personal Operating System">
+    <meta property="og:description" content="NextOmni seamlessly unifies academic study planning, multi-institution wealth management, daily habit rituals, and morning AI digests.">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
     
     <!-- CSS Dependencies -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -437,8 +445,16 @@
                 <i class="bi bi-list fs-4"></i>
             </button>
             <a class="navbar-brand fw-bold text-primary ms-2 d-flex align-items-center" href="/dashboard">
-                <i class="bi bi-compass-fill me-2"></i> NextOmni
-                <span class="badge bg-primary bg-opacity-10 text-primary border border-primary-subtle rounded-pill ms-2" style="font-size: 0.72rem;">NextOmni OS</span>
+                <svg width="26" height="26" viewBox="0 0 512 512" class="me-2 rounded-2 shadow-sm" style="flex-shrink: 0;" aria-hidden="true">
+                    <rect width="512" height="512" rx="120" fill="#0b0f19"/>
+                    <path d="M 146 160 C 146 141 161 126 180 126 C 199 126 214 141 214 160 L 214 316 L 146 230 Z" fill="#6366f1"/>
+                    <path d="M 180 126 C 195 126 210 135 220 148 L 340 310 L 340 352 C 340 371 325 386 306 386 C 291 386 276 377 266 364 L 146 202 L 146 160 C 146 141 161 126 180 126 Z" fill="#818cf8"/>
+                    <path d="M 298 196 L 366 282 L 366 352 C 366 371 351 386 332 386 C 313 386 298 371 298 352 Z" fill="#06b6d4"/>
+                    <path d="M 332 126 C 351 126 366 141 366 160 L 366 282 L 298 196 L 298 160 C 298 141 313 126 332 126 Z" fill="#38bdf8"/>
+                    <circle cx="256" cy="256" r="14" fill="#ffffff"/>
+                </svg>
+                <span class="fw-bold tracking-tight">NextOmni</span>
+                <span class="badge rounded-pill ms-2 text-white shadow-sm" style="background: linear-gradient(135deg, #6366f1, #06b6d4); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.3px;">v2.0 OmniSuite</span>
                 <span class="visually-hidden">Smart Study Planner</span>
                 {% if session.get('role') == 'admin' %}
                     <span class="badge bg-dark border border-secondary text-light ms-2" style="font-size: 0.72rem;">Admin</span>
@@ -454,7 +470,7 @@
                 {% endif %}
             </a>
 
-            <!-- OmniSuite 9-Dot App Switcher & Quick Search -->
+            <!-- NextOmni 9-Dot "OmniHub" Switcher & Quick Search -->
             {% if session.get('user_id') and workspaces_list %}
             <!-- 9-Dot App Launcher Dropdown -->
             <div class="dropdown ms-2">
@@ -464,13 +480,18 @@
                         data-bs-toggle="dropdown" 
                         aria-expanded="false" 
                         id="omniAppLauncherBtn" 
-                        title="Life Planner OS App Switcher">
-                    <i class="bi bi-grid-3x3-gap-fill fs-5 text-primary"></i>
+                        title="NextOmni Ecosystem App Switcher">
+                    <i class="bi bi-grid-3x3-gap-fill fs-5" style="color: #6366f1;"></i>
                 </button>
-                <div class="dropdown-menu dropdown-menu-start shadow-lg border-0 p-3" style="width: 340px; border-radius: 16px;" aria-labelledby="omniAppLauncherBtn">
+                <div class="dropdown-menu dropdown-menu-start shadow-lg border-0 p-3" style="width: 350px; border-radius: 18px;" aria-labelledby="omniAppLauncherBtn">
                     <div class="d-flex align-items-center justify-content-between mb-3 px-1">
-                        <span class="fw-bold small text-uppercase text-muted" style="letter-spacing: 0.5px; font-size: 0.72rem;">Life Planner OS Applications</span>
-                        <button class="btn btn-sm btn-link text-muted p-0 text-decoration-none small" onclick="openCommandPalette()"><i class="bi bi-search me-1"></i><kbd style="font-size: 0.65rem;">Ctrl K</kbd></button>
+                        <div class="d-flex align-items-center gap-1">
+                            <span class="rounded-circle bg-primary bg-opacity-10 p-1 d-inline-flex align-items-center justify-content-center" style="width: 20px; height: 20px;">
+                                <i class="bi bi-grid-3x3-gap-fill text-primary" style="font-size: 0.70rem;"></i>
+                            </span>
+                            <span class="fw-bold small text-uppercase text-muted" style="letter-spacing: 0.5px; font-size: 0.72rem;">NextOmni Ecosystem</span>
+                        </div>
+                        <button class="btn btn-sm btn-link text-muted p-0 text-decoration-none small" onclick="openCommandPalette()"><i class="bi bi-search me-1"></i><kbd style="font-size: 0.65rem;">⌘K</kbd></button>
                     </div>
                     <div class="row g-2 mb-3">
                         {% for ws in workspaces_list %}
@@ -492,18 +513,18 @@
                     </div>
                     <div class="border-top pt-2 d-flex align-items-center justify-content-between" style="font-size: 0.78rem;">
                         <a href="/dashboard" class="text-decoration-none text-primary fw-semibold"><i class="bi bi-speedometer2 me-1"></i>Command Center</a>
-                        <a href="/reports" class="text-decoration-none text-primary fw-semibold"><i class="bi bi-newspaper me-1"></i>AI Digest</a>
-                        <a href="/analytics" class="text-decoration-none text-primary fw-semibold"><i class="bi bi-graph-up-arrow me-1"></i>Analytics</a>
+                        <a href="/study/tips/saved" class="text-decoration-none fw-semibold" style="color: #6366f1;"><i class="bi bi-bookmark-star me-1"></i>Tips Vault</a>
+                        <a href="/reports" class="text-decoration-none text-primary fw-semibold"><i class="bi bi-newspaper me-1"></i>Intel</a>
                         <a href="/settings" class="text-decoration-none text-secondary"><i class="bi bi-gear me-1"></i>Settings</a>
                     </div>
                 </div>
             </div>
 
-            <!-- Global Search Trigger (Ctrl+K) -->
-            <button class="btn btn-light rounded-pill px-3 py-1 border d-none d-lg-flex align-items-center gap-2 text-muted shadow-sm ms-2 me-2" onclick="openCommandPalette()" style="font-size: 0.82rem;" title="Search Life Planner OS (Ctrl+K)">
-                <i class="bi bi-search"></i>
-                <span>Search Life Planner...</span>
-                <kbd class="bg-white border text-secondary px-1 py-0 rounded" style="font-size: 0.68rem;">Ctrl K</kbd>
+            <!-- Global Search Trigger (Cmd+K / Ctrl+K) -->
+            <button class="btn btn-light rounded-pill px-3 py-1 border d-none d-lg-flex align-items-center gap-2 text-muted shadow-sm ms-2 me-2" onclick="openCommandPalette()" style="font-size: 0.82rem;" title="Search NextOmni OS (⌘K / Ctrl+K)">
+                <i class="bi bi-search text-primary"></i>
+                <span class="fw-medium">Search NextOmni...</span>
+                <kbd class="bg-white border text-secondary px-1.5 py-0.5 rounded shadow-xs" style="font-size: 0.70rem; font-family: monospace;">⌘K</kbd>
             </button>
             {% endif %}
             
@@ -1479,23 +1500,24 @@
         });
 
         // ==========================================
-        // OmniSuite Command Palette (Ctrl+K)
+        // NextOmni Command Palette (Cmd+K / Ctrl+K)
         // ==========================================
         const omniCommands = [
-            { title: "Today's Command Center", category: "Core", icon: "bi-speedometer2", url: "/dashboard", color: "#0d6efd" },
-            { title: "Study Planner & AI Scheduler", category: "Study", icon: "bi-calendar2-check", url: "/study-planner", color: "#0d6efd" },
-            { title: "Course Modules & Classes", category: "Study", icon: "bi-building", url: "/student/courses", color: "#0d6efd" },
-            { title: "Tasks & Deadlines", category: "Study", icon: "bi-list-task", url: "/student/tasks", color: "#0d6efd" },
-            { title: "Master Timetable", category: "Study", icon: "bi-calendar3", url: "/calendar", color: "#0d6efd" },
-            { title: "Target Grade Simulator & GPA", category: "Study", icon: "bi-bar-chart", url: "/grades", color: "#0d6efd" },
+            { title: "Today's Command Center", category: "NextOmni Core", icon: "bi-speedometer2", url: "/dashboard", color: "#6366f1" },
+            { title: "NextOmni Study: Courses & Syllabus", category: "NextOmni Study", icon: "bi-building", url: "/student/courses", color: "#0d6efd" },
+            { title: "NextOmni Study: Timetable & AI Scheduler", category: "NextOmni Study", icon: "bi-calendar2-check", url: "/student/study-planner", color: "#0d6efd" },
+            { title: "NextOmni Study: Master Calendar", category: "NextOmni Study", icon: "bi-calendar3", url: "/calendar", color: "#0d6efd" },
+            { title: "NextOmni Study: Tasks & Deadlines", category: "NextOmni Study", icon: "bi-list-task", url: "/student/tasks", color: "#0d6efd" },
+            { title: "NextOmni Study: Target Grade Simulator & GPA", category: "NextOmni Study", icon: "bi-bar-chart", url: "/grades", color: "#0d6efd" },
+            { title: "NextOmni Study: AI Study Assistant & Tutor", category: "NextOmni Study", icon: "bi-robot", url: "/study-assistant", color: "#2563eb" },
+            { title: "NextOmni Finance: Net Worth & Wealth Aggregator", category: "NextOmni Finance", icon: "bi-wallet2", url: "/finance", color: "#0dcaf0" },
+            { title: "NextOmni Intel: Executive Morning AI Digest", category: "NextOmni Intel", icon: "bi-newspaper", url: "/reports", color: "#6366f1" },
+            { title: "NextOmni Intel: Cognitive Science Study Tips Vault", category: "NextOmni Intel", icon: "bi-bookmark-star", url: "/study/tips/saved", color: "#8b5cf6" },
+            { title: "NextOmni Intel: Curated Feeds & Market Monitors", category: "NextOmni Intel", icon: "bi-rss-fill", url: "/reports/sources", color: "#6366f1" },
+            { title: "NextOmni Life: Daily Habits & Routines", category: "NextOmni Life", icon: "bi-flower1", url: "/life", color: "#198754" },
+            { title: "NextOmni Life: Journal Reflections & Moods", category: "NextOmni Life", icon: "bi-journal-richtext", url: "/journal", color: "#6f42c1" },
+            { title: "NextOmni Life: Career & Job Kanban Tracker", category: "NextOmni Life", icon: "bi-briefcase-fill", url: "/career", color: "#fd7e14" },
             { title: "Academic Analytics & AI Insights", category: "Analytics", icon: "bi-graph-up-arrow", url: "/analytics", color: "#0d6efd" },
-            { title: "AI Study Assistant & Knowledge Base", category: "AI Tools", icon: "bi-robot", url: "/study-assistant", color: "#2563eb" },
-            { title: "Life & Daily Habits Tracker", category: "Life", icon: "bi-flower1", url: "/life", color: "#198754" },
-            { title: "Financial Planner & Wealth Ledger", category: "Finance", icon: "bi-wallet2", url: "/finance", color: "#0dcaf0" },
-            { title: "Executive Intelligence & Morning AI Digest", category: "Reports", icon: "bi-newspaper", url: "/reports", color: "#6366f1" },
-            { title: "Curated News Feeds & RSS Sources", category: "Reports", icon: "bi-rss-fill", url: "/reports/sources", color: "#6366f1" },
-            { title: "Journal Diary & Mood Tracker", category: "Journal", icon: "bi-journal-richtext", url: "/journal", color: "#6f42c1" },
-            { title: "Career & Job Application Kanban", category: "Career", icon: "bi-briefcase-fill", url: "/career", color: "#fd7e14" },
             { title: "Account & Application Settings", category: "System", icon: "bi-gear", url: "/settings", color: "#6c757d" },
             { title: "User Profile Management", category: "System", icon: "bi-person-circle", url: "/profile", color: "#6c757d" }
         ];
@@ -1599,7 +1621,7 @@
             <div class="modal-content rounded-4 border-0 shadow-lg overflow-hidden">
                 <div class="p-3 border-bottom d-flex align-items-center gap-2 bg-light">
                     <i class="bi bi-search text-muted fs-5 ms-2"></i>
-                    <input type="text" class="form-control border-0 bg-transparent shadow-none fs-6" id="omniCommandSearchInput" placeholder="Type an app, page, or action (e.g. 'study', 'habits', 'expense', 'grades')..." autocomplete="off">
+                    <input type="text" class="form-control border-0 bg-transparent shadow-none fs-6" id="omniCommandSearchInput" placeholder="Type a suite, action, or tool (e.g. 'study', 'finance', 'habits', 'tips', 'grades')..." autocomplete="off">
                     <span class="badge bg-secondary bg-opacity-25 text-secondary me-2">ESC</span>
                 </div>
                 <div class="p-2" style="max-height: 400px; overflow-y: auto;" id="omniCommandResultsList">
@@ -1607,7 +1629,7 @@
                 </div>
                 <div class="p-2 border-top bg-light d-flex align-items-center justify-content-between text-muted small px-3">
                     <span>Navigation: <kbd class="bg-white border text-dark px-1">↑</kbd> <kbd class="bg-white border text-dark px-1">↓</kbd> to select, <kbd class="bg-white border text-dark px-1">Enter</kbd> to open</span>
-                    <span>OmniSuite Quick Switcher</span>
+                    <span>NextOmni Quick Switcher</span>
                 </div>
             </div>
         </div>
