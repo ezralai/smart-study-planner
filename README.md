@@ -183,7 +183,7 @@ OK
 
 ---
 
-## 📁 Repository Structure
+## 📁 Repository Structures
 
 ```
 smart-study-planner/
